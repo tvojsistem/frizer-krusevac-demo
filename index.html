@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stil Kruševac | Online rezervacije</title>
+  <meta name="theme-color" content="#15120f" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <button class="brand-button tab-btn active" data-view="clientView" aria-label="Početna strana">
+        <span class="brand-mark">SK</span>
+        <span>
+          <strong id="salonTitle">Stil Kruševac</strong>
+          <small>online rezervacije</small>
+        </span>
+      </button>
+      <nav class="nav-actions" aria-label="Navigacija">
+        <button class="tab-btn active" data-view="clientView">Rezervacija</button>
+        <button class="tab-btn" data-view="adminView">Panel frizera</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="clientView" class="view active-view">
+        <section class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">Stil Kruševac · frizerski salon</p>
+            <h1>Rezerviši termin za šišanje za manje od jednog minuta.</h1>
+            <p class="lead">Izaberi uslugu, pronađi prvi slobodan termin ili odaberi datum koji ti odgovara. Bez pozivanja, čekanja odgovora i prepiski.</p>
+            <div class="hero-pills">
+              <span>Danas: <strong id="todayCount">0</strong> termina</span>
+              <span>Radno vreme se proverava automatski</span>
+              <span>PIN panel: <strong>1234</strong></span>
+            </div>
+          </div>
+
+          <section class="booking-card" id="rezervacija">
+            <div class="booking-head">
+              <div>
+                <p class="eyebrow">Rezervacija</p>
+                <h2>Zakaži termin</h2>
+              </div>
+              <div class="mini-calendar">
+                <strong id="miniDay">--</strong>
+                <span id="miniMonth">danas</span>
+              </div>
+            </div>
+
+            <form id="bookingForm" class="booking-flow">
+              <input type="hidden" id="selectedSlot" />
+              <div class="step-block">
+                <div class="step-title"><span>1</span><strong>Izaberi uslugu</strong></div>
+                <select id="serviceSelect" aria-label="Izbor usluge"></select>
+                <div id="selectedServicePreview" class="preview-box"></div>
+              </div>
+
+              <div class="step-block">
+                <div class="step-title"><span>2</span><strong>Izaberi termin</strong></div>
+                <button id="nextFreeBtn" class="primary full" type="button">Pronađi najbrži slobodan termin</button>
+                <div class="divider"><span>ili izaberi datum</span></div>
+                <label class="field compact-field">
+                  <span>Datum</span>
+                  <input id="bookingDate" type="date" />
+                </label>
+                <div id="dayNotice" class="notice hidden"></div>
+                <div id="slotList" class="slots"></div>
+                <div id="selectedSlotPreview" class="chosen-box">Još nije izabran termin.</div>
+              </div>
+
+              <div class="step-block">
+                <div class="step-title"><span>3</span><strong>Ostavi podatke</strong></div>
+                <div class="form-grid client-form-grid">
+                  <label class="field">
+                    <span>Ime i prezime</span>
+                    <input id="clientName" required placeholder="npr. Marko Marković" />
+                  </label>
+                  <label class="field">
+                    <span>Broj telefona</span>
+                    <input id="clientPhone" required placeholder="npr. 064/123-4567" />
+                  </label>
+                  <label class="field wide">
+                    <span>Napomena</span>
+                    <input id="clientNote" placeholder="Npr. kratko šišanje, dolazim prvi put..." />
+                  </label>
+                </div>
+                <button class="primary full reserve-btn" type="submit">Potvrdi rezervaciju</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <section class="quick-info-grid">
+          <article class="info-card">
+            <strong>Brzo zakazivanje</strong>
+            <p>Sistem automatski proverava radno vreme, zauzete termine i blokade pre potvrde rezervacije.</p>
+          </article>
+          <article class="info-card">
+            <strong>Bez duplih termina</strong>
+            <p>Termin se ponovo proverava u trenutku potvrde, tako da isti slot ne može lako da se duplira.</p>
+          </article>
+          <article class="info-card">
+            <strong>Pregled za frizera</strong>
+            <p>U panelu se vide sve rezervacije, usluge, radno vreme, slobodni dani i odsustva.</p>
+          </article>
+        </section>
+
+        <section class="content-grid about-section">
+          <div class="about-copy card glass-card">
+            <p class="eyebrow">O nama</p>
+            <h2>Salon Stil Kruševac</h2>
+            <p>Stil Kruševac je moderan frizerski salon zamišljen za klijente koji žele uredan termin, jasnu cenu i profesionalnu uslugu bez nepotrebnog čekanja. Fokus salona je na preciznom šišanju, sređivanju brade, urednom feniranju i prijatnoj atmosferi.</p>
+            <p>Online rezervacije omogućavaju da klijent sam izabere uslugu i termin, dok frizer u pozadini ima potpunu kontrolu nad radnim vremenom, pauzama, odmorima i slobodnim danima.</p>
+            <div class="about-points">
+              <span>Precizno šišanje</span>
+              <span>Uredan raspored</span>
+              <span>Jednostavno zakazivanje</span>
+            </div>
+          </div>
+          <div class="photo-stack">
+            <img src="assets/salon-interior.jpg" alt="Moderan enterijer frizerskog salona" />
+            <img src="assets/salon-hero.jpg" alt="Frizerska stolica u salonu" />
+          </div>
+        </section>
+
+        <section class="services-showcase card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Usluge</p>
+              <h2>Najčešće rezervacije</h2>
+            </div>
+            <a href="#rezervacija" class="ghost-link">Zakaži odmah</a>
+          </div>
+          <div id="publicServiceList" class="public-services"></div>
+        </section>
+
+        <section class="gallery-section">
+          <img src="assets/salon-chairs.jpg" alt="Frizerske stolice u salonu" />
+          <div class="gallery-note">
+            <p class="eyebrow">Ambijent</p>
+            <h2>Čist, moderan i organizovan prostor.</h2>
+            <p>Fotografije su demo materijal za izgled prve verzije sajta. Kasnije se lako menjaju pravim slikama salona.</p>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <span>© <span id="yearNow"></span> Stil Kruševac</span>
+          <span>Demo fotografije: Unsplash</span>
+        </footer>
+      </section>
+
+      <section id="adminView" class="view">
+        <div id="loginCard" class="card login-card">
+          <p class="eyebrow">Panel frizera</p>
+          <h2>Upravljanje rezervacijama</h2>
+          <p class="muted">Demo PIN je <strong>1234</strong>.</p>
+          <label class="field">
+            <span>PIN</span>
+            <input id="adminPin" type="password" placeholder="Unesi PIN" />
+          </label>
+          <button id="loginBtn" class="primary full">Uđi u panel</button>
+        </div>
+
+        <div id="adminPanel" class="hidden">
+          <div class="admin-header">
+            <div>
+              <p class="eyebrow">Admin panel</p>
+              <h1 id="adminSalonTitle">Stil Kruševac</h1>
+            </div>
+            <button id="logoutBtn" class="ghost">Odjavi se</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><strong id="statToday">0</strong><span>Danas</span></div>
+            <div class="stat-card"><strong id="statWeek">0</strong><span>Ove nedelje</span></div>
+            <div class="stat-card"><strong id="statTotal">0</strong><span>Ukupno aktivnih</span></div>
+            <div class="stat-card"><strong id="statRevenue">0 RSD</strong><span>Potencijalna zarada</span></div>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="admin-tab active" data-panel="todayPanel">Danas</button>
+            <button class="admin-tab" data-panel="allReservationsPanel">Sve rezervacije</button>
+            <button class="admin-tab" data-panel="servicesPanel">Usluge</button>
+            <button class="admin-tab" data-panel="hoursPanel">Radno vreme</button>
+            <button class="admin-tab" data-panel="blocksPanel">Odmori i blokade</button>
+            <button class="admin-tab" data-panel="settingsPanel">Podešavanja</button>
+          </div>
+
+          <section id="todayPanel" class="admin-section active-admin-section card">
+            <div class="section-head">
+              <div>
+                <h2>Današnje rezervacije</h2>
+                <p class="muted">Brz pregled svih termina za danas, poređan od najranijeg ka najkasnijem.</p>
+              </div>
+            </div>
+            <div id="todayReservationsList" class="today-reservations"></div>
+          </section>
+
+          <section id="allReservationsPanel" class="admin-section card">
+            <div class="section-head">
+              <div>
+                <h2>Sve rezervacije</h2>
+                <p class="muted">Demo baza je već popunjena primerima rezervacija.</p>
+              </div>
+              <div class="inline-actions">
+                <input id="reservationSearch" placeholder="Pretraga po imenu, telefonu ili usluzi" />
+                <button id="clearDemoBtn" class="danger-outline">Resetuj demo podatke</button>
+              </div>
+            </div>
+            <div id="reservationsList" class="table-wrap"></div>
+          </section>
+
+          <section id="servicesPanel" class="admin-section card">
+            <div class="section-head">
+              <div>
+                <h2>Usluge</h2>
+                <p class="muted">Ove usluge se odmah prikazuju klijentima na početnoj strani.</p>
+              </div>
+            </div>
+            <form id="serviceForm" class="form-grid compact">
+              <input type="hidden" id="serviceIdEdit" />
+              <label class="field">
+                <span>Naziv usluge</span>
+                <input id="serviceName" required placeholder="npr. Šišanje + brada" />
+              </label>
+              <label class="field">
+                <span>Trajanje u minutima</span>
+                <input id="serviceDuration" type="number" min="5" step="5" required placeholder="45" />
+              </label>
+              <label class="field">
+                <span>Cena u RSD</span>
+                <input id="servicePrice" type="number" min="0" step="50" required placeholder="1300" />
+              </label>
+              <button class="primary" type="submit">Sačuvaj uslugu</button>
+            </form>
+            <div id="adminServicesList" class="item-list"></div>
+          </section>
+
+          <section id="hoursPanel" class="admin-section card">
+            <h2>Radno vreme</h2>
+            <p class="muted">Klijentima se nude samo termini unutar radnog vremena.</p>
+            <form id="hoursForm" class="hours-list"></form>
+            <button id="saveHoursBtn" class="primary">Sačuvaj radno vreme</button>
+          </section>
+
+          <section id="blocksPanel" class="admin-section card">
+            <div class="section-head">
+              <div>
+                <h2>Odmori, slobodni dani i blokade</h2>
+                <p class="muted">Već su ubačeni primeri godišnjeg odmora, krsne slave, Božića i jednog dela dana kada salon ne radi.</p>
+              </div>
+            </div>
+            <div class="grid two-cols admin-block-grid">
+              <form id="blockForm" class="form-stack">
+                <h3>Dodaj novu blokadu</h3>
+                <label class="field">
+                  <span>Tip</span>
+                  <select id="blockType">
+                    <option value="day">Ceo dan</option>
+                    <option value="time">Samo deo dana</option>
+                    <option value="range">Period / godišnji odmor</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Od datuma</span>
+                  <input id="blockStartDate" type="date" required />
+                </label>
+                <label class="field">
+                  <span>Do datuma</span>
+                  <input id="blockEndDate" type="date" />
+                </label>
+                <div class="time-block-fields">
+                  <label class="field">
+                    <span>Od</span>
+                    <input id="blockStartTime" type="time" />
+                  </label>
+                  <label class="field">
+                    <span>Do</span>
+                    <input id="blockEndTime" type="time" />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Razlog</span>
+                  <input id="blockReason" placeholder="npr. slava, odmor, privatna obaveza" />
+                </label>
+                <button class="primary" type="submit">Dodaj blokadu</button>
+              </form>
+              <div>
+                <h3>Aktivne blokade</h3>
+                <div id="blocksList" class="item-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="settingsPanel" class="admin-section card">
+            <h2>Podešavanja salona</h2>
+            <form id="settingsForm" class="form-grid">
+              <label class="field">
+                <span>Naziv salona</span>
+                <input id="settingSalonName" required />
+              </label>
+              <label class="field">
+                <span>PIN za panel</span>
+                <input id="settingPin" required />
+              </label>
+              <label class="field wide">
+                <span>Google Calendar napomena / ID kalendara</span>
+                <input id="settingCalendarNote" placeholder="Za buduću integraciju" />
+              </label>
+              <button class="primary wide" type="submit">Sačuvaj podešavanja</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

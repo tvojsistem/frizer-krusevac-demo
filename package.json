@@ -1,0 +1,9 @@
+{
+  "name": "stil-krusevac-rezervacije-mvp",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Lokalno hostovana MVP web aplikacija za rezervacije frizerskog salona Stil Kruševac.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
